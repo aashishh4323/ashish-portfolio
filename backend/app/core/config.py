@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     max_request_body_bytes: int = 1_048_576  # 1 MiB
 
     # Database & Cache (supports *_FILE secret mounting from Docker/Vault/AWS Secrets Manager)
-    database_url: str = "sqlite+aiosqlite:///./portfolio_dev.db"
+    database_url: str
     database_url_file: str = ""
     redis_url: str = ""
 

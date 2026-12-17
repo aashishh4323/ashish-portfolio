@@ -44,7 +44,7 @@ Nginx Reverse Proxy (gateway)
 ## Local Development Setup
 
 ### 1. Environment Variables
-Copy `.env.example` to `.env` and customize values if needed (never commit `.env`):
+Copy `.env.example` to `.env` and customize values if needed (never commit `.env`). Set `DATABASE_URL` to a PostgreSQL connection string:
 ```bash
 cp .env.example .env
 ```
@@ -54,7 +54,7 @@ cp .env.example .env
 cd backend
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
-- Uses SQLite (`portfolio_dev.db`) automatically in local dev if `POSTGRES` isn't running, and falls back gracefully if Redis is not started.
+- Requires `DATABASE_URL` to point to PostgreSQL; set it to your Neon connection string or a local PostgreSQL instance. Redis remains optional and falls back to in-memory rate limiting when unavailable.
 - API docs available in dev at `http://127.0.0.1:8000/docs` (automatically disabled when `ENVIRONMENT=production`).
 
 ### 3. Run Frontend (React + Vite)
